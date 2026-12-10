@@ -31,8 +31,7 @@ patches {
         name = "TenSei Morphe Patches"
         description = "Morphe's official YouTube Music patches (from Morphe patches v2.5.0) " +
             "plus TenSei's preset patches: floating glass navigation bar and miniplayer tuning " +
-            "with the TenSei glass preset applied on top of the Navigation bar patch, " +
-            "and search that opens without the keyboard."
+            "with the TenSei glass preset applied on top of the Navigation bar patch."
         source = "https://github.com/Koustubh12345/Yt-Music-Patch"
         author = "TenSei (Koustubh)"
         contact = "na"
