@@ -5,7 +5,7 @@ patches and TenSei's glass preset patch in one bundle.
 
 ## How it looks
 
-<img src="screenshot.jpg" alt="Floating glass bottom bar and mini player in YouTube Music" width="320">
+<img src="screenshot.webp" alt="Floating glass bottom bar and mini player in YouTube Music" width="320">
 
 ## About
 
