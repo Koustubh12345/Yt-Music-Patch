@@ -3,6 +3,10 @@
 YouTube Music patches by TenSei (Koustubh) - Morphe's official YouTube Music
 patches and TenSei's glass preset patch in one bundle.
 
+## How it looks
+
+<img src="screenshot.jpg" alt="Floating glass bottom bar and mini player in YouTube Music" width="320">
+
 ## About
 
 This bundle contains two things:
