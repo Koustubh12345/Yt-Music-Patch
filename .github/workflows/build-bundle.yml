@@ -49,3 +49,9 @@ jobs:
           src=$(ls patches/build/libs/patches-*.mpp | head -n 1)
           cp "$src" patches-1.0.0.mpp
           gh release upload v1.0.0 patches-1.0.0.mpp --clobber
+
+      - name: Upload bundle as workflow artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: patches-bundle
+          path: patches-1.0.0.mpp
