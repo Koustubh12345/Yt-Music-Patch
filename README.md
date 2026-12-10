@@ -32,18 +32,10 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
-### Which APK can I patch?
+### Works with
 
-- **Stock YouTube Music** (`com.google.android.apps.youtube.music`) - the
-  full bundle applies: all of Morphe's YouTube Music patches plus the
-  TenSei glass preset. Morphe's set declares support for versions 9.15.51,
-  9.30.53 and 9.35.54, plus experimental support for 9.44.52, 9.46.55 and
-  9.47.52. The TenSei glass preset supports all versions.
-- **Already Morphe-patched YouTube Music**
-  (`app.morphe.android.apps.youtube.music`) - the glass engine is already
-  in that APK, so the TenSei glass preset is offered for it too and applies
-  directly on top of the existing engine. Morphe's own patches target the
-  stock app and are not offered for this package.
+- Stock YouTube Music
+- Already Morphe-patched YouTube Music
 
 ### Credit
 
@@ -56,12 +48,12 @@ patch above and this combined bundle. This repo is not affiliated with Morphe.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.1.0-dev.2](https://github.com/Koustubh12345/Yt-Music-Patch/releases/tag/v1.1.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**74 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0-dev.1](https://github.com/Koustubh12345/Yt-Music-Patch/releases/tag/v1.1.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**76 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 68 | `experimental 9.47.52`, `experimental 9.46.55`, `experimental 9.44.52`, `9.35.54`, `9.30.53`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
-| 2 | [**YouTube Music**](PATCHES.md#youtube-music-appmorpheandroidappsyoutubemusic) | 1 | — | [`app.morphe.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=app.morphe.android.apps.youtube.music) |
+| 1 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 69 | `experimental 9.47.52`, `experimental 9.46.55`, `experimental 9.44.52`, `9.35.54`, `9.30.53`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
+| 2 | [**YouTube Music**](PATCHES.md#youtube-music-appmorpheandroidappsyoutubemusic) | 2 | — | [`app.morphe.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=app.morphe.android.apps.youtube.music) |
 | 3 | [**Universal**](PATCHES.md#universal) | 5 | — | — |
 <!-- PATCHES_END -->
 
