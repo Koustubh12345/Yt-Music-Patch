@@ -4,6 +4,12 @@
 
 * Remove the TenSei search without keyboard patch ([4366f4d](https://github.com/Koustubh12345/Yt-Music-Patch/commit/4366f4d5c38ded2b65694fd0aa07d6d69a572469))
 
+## [1.1.0-dev.2](https://github.com/Koustubh12345/Yt-Music-Patch/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-10)
+
+### ✨ New Features
+
+* Remove the TenSei search without keyboard patch ([4366f4d](https://github.com/Koustubh12345/Yt-Music-Patch/commit/4366f4d5c38ded2b65694fd0aa07d6d69a572469))
+
 ## [1.1.0-dev.1](https://github.com/Koustubh12345/Yt-Music-Patch/compare/v1.0.0...v1.1.0-dev.1) (2026-12-10)
 
 ### ✨ New Features

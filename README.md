@@ -48,12 +48,12 @@ patch above and this combined bundle. This repo is not affiliated with Morphe.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.1.0-dev.1](https://github.com/Koustubh12345/Yt-Music-Patch/releases/tag/v1.1.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**76 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0-dev.2](https://github.com/Koustubh12345/Yt-Music-Patch/releases/tag/v1.1.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**74 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 69 | `experimental 9.47.52`, `experimental 9.46.55`, `experimental 9.44.52`, `9.35.54`, `9.30.53`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
-| 2 | [**YouTube Music**](PATCHES.md#youtube-music-appmorpheandroidappsyoutubemusic) | 2 | — | [`app.morphe.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=app.morphe.android.apps.youtube.music) |
+| 1 | [**YouTube Music**](PATCHES.md#youtube-music-comgoogleandroidappsyoutubemusic) | 68 | `experimental 9.47.52`, `experimental 9.46.55`, `experimental 9.44.52`, `9.35.54`, `9.30.53`, `9.15.51` | [`com.google.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) |
+| 2 | [**YouTube Music**](PATCHES.md#youtube-music-appmorpheandroidappsyoutubemusic) | 1 | — | [`app.morphe.android.apps.youtube.music`](https://play.google.com/store/apps/details?id=app.morphe.android.apps.youtube.music) |
 | 3 | [**Universal**](PATCHES.md#universal) | 5 | — | — |
 <!-- PATCHES_END -->
 
