@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.cloneMutable
 import app.morphe.patcher.util.registersUsed
 import app.tensei.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.tensei.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC_MORPHE
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -64,7 +65,8 @@ val searchWithoutKeyboardPatch = patch(
         "Tap the search box when you want to type.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
+    // Stock YouTube Music and already Morphe-patched YouTube Music.
+    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC, COMPATIBILITY_YOUTUBE_MUSIC_MORPHE)
 
     execute {
         val toolbarDef = classDefByOrNull(TOOLBAR_CLASS)

@@ -12,12 +12,27 @@ plugins {
 
 group = "app.tensei"
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 patches {
     about {
         name = "TenSei Morphe Patches"
-        description = "TenSei's preset patches for YouTube Music: floating glass navigation bar " +
-            "and miniplayer tuning, plus search that opens without the keyboard. " +
-            "Requires Morphe's official patches (Navigation bar patch) to be selected as well."
+        description = "Morphe's official YouTube Music patches (from Morphe patches v2.5.0) " +
+            "plus TenSei's preset patches: floating glass navigation bar and miniplayer tuning " +
+            "with the TenSei glass preset applied on top of the Navigation bar patch, " +
+            "and search that opens without the keyboard."
         source = "https://github.com/Koustubh12345/Yt-Music-Patch"
         author = "TenSei (Koustubh)"
         contact = "na"
@@ -30,9 +45,33 @@ patches {
 // generatePatchesList task but never bundled into the APK.
 val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
 
+val addResourcesJson = tasks.register<JavaExec>("addResourcesJson") {
+    description = "Converts the translated addresources strings to JSON"
+
+    val source = layout.projectDirectory.dir("src/main/resources/addresources")
+    val output = layout.buildDirectory.dir("generated/addresources-json")
+    inputs.dir(source)
+    outputs.dir(output)
+
+    classpath = files(sourceSets["main"].output.classesDirs, configurations.runtimeClasspath)
+    mainClass.set("app.morphe.patches.all.misc.resources.TranslationsJson")
+    args(source.asFile.path, output.get().asFile.path)
+}
+
+sourceSets.main {
+    resources.srcDir(addResourcesJson)
+}
+
 dependencies {
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
+
+    // Required by Morphe's patch sources (vendored from Morphe patches v2.5.0).
+    implementation(libs.guava)
+    implementation(libs.morphe.patches.library)
+
+    // Android API stubs the Morphe patch sources compile against.
+    compileOnly(project(":patches:stub"))
 
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).
     signature(libs.android.api.signature) { artifact { type = "signature" } }
@@ -45,6 +84,11 @@ animalsniffer {
 }
 
 tasks {
+    processResources {
+        // Patching takes the translated strings from the JSON files.
+        exclude("addresources/values-*/**/strings.xml")
+    }
+
     val patchesFile = jar.flatMap { it.archiveFile }
 
     register<JavaExec>("generatePatchesList") {

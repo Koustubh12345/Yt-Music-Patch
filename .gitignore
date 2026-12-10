@@ -132,3 +132,11 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
+
+# Morphe extension binaries are fetched in CI, never committed.
+patches/src/main/resources/extensions/*.mpe
+
+# Oversized Morphe resources are fetched in CI from the v2.5.0 source,
+# never committed (too large for the GitHub API).
+patches/src/main/resources/addresources/
+patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js

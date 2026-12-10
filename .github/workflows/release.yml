@@ -25,6 +25,26 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      # The Morphe extension binaries (.mpe) are too large for git, so they are
+      # taken from the official Morphe patches v2.5.0 release bundle, pinned by
+      # version and SHA-256. Only the music, shared-youtube and shared
+      # extensions are used - the same ones the YouTube Music patches merge.
+      - name: Fetch Morphe extension binaries and oversized resources
+        run: |
+          curl -sL -o /tmp/morphe-patches.mpp https://github.com/MorpheApp/morphe-patches/releases/download/v2.5.0/patches-2.5.0.mpp
+          echo "e9add83341dca919f32dc565a52aadbec3abd55cea47745bdc0f7e84a49a0412  /tmp/morphe-patches.mpp" | sha256sum -c -
+          mkdir -p patches/src/main/resources/extensions
+          unzip -o -j /tmp/morphe-patches.mpp "extensions/music.mpe" "extensions/shared-youtube.mpe" "extensions/shared.mpe" -d patches/src/main/resources/extensions
+          # The addresources locale tree and one spoof JS file are too large
+          # to move through the GitHub API, so they are not committed; take
+          # them verbatim from the Morphe patches v2.5.0 source instead.
+          curl -sL -o /tmp/morphe-src.tar.gz https://codeload.github.com/MorpheApp/morphe-patches/tar.gz/refs/tags/v2.5.0
+          tar -xzf /tmp/morphe-src.tar.gz -C /tmp morphe-patches-2.5.0/patches/src/main/resources/addresources morphe-patches-2.5.0/patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js
+          cp -r /tmp/morphe-patches-2.5.0/patches/src/main/resources/addresources patches/src/main/resources/
+          cp /tmp/morphe-patches-2.5.0/patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js patches/src/main/resources/spoof/raw/
+          test -f patches/src/main/resources/addresources/values/music/strings.xml
+          test -f patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
