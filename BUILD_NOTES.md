@@ -118,8 +118,11 @@ work, a Java server works, a Java client receives nothing). So the local
    morphe-patcher 2.8.2 jar and its dependencies. Clean compile.
 2. CI build proof: GitHub Actions (release.yml, the template's own flow)
    builds the bundle. First successful build: prerelease v1.0.0-dev.1.
-   Current prerelease v1.0.0-dev.3 also contains the all-versions change
-   and the const/16 register-width fix described below.
+   Prerelease v1.0.0-dev.3 contains the all-versions change and the
+   const/16 register-width fix described below, and the stable release
+   v1.0.0 (asset patches-1.0.0.mpp, 65,889 bytes) was published from main
+   on 2026-12-10. The shipped stable artifact was itself run through the
+   apply-test below: both patches OK.
 
 Apply-test (the important one): the patcher library was driven directly
 from a small local harness (Patcher API + loadPatchesFromJar, single JVM,
@@ -187,11 +190,18 @@ Navigation bar selected + this bundle.
   ./gradlew generateSigningKey in a working Gradle environment, commit
   morphe-signing.pub, and add the key as the MORPHE_SIGNING_KEY secret in
   the repo settings.
-- Some release.yml runs whose head commit has nothing to release (chore
-  commits racing the releasing run) end with the Release step marked
-  failed inside semantic-release, after or without publishing. Every
-  feat/fix run so far has published its release and .mpp asset correctly;
-  treat the release list, not individual run conclusions, as the truth.
+- Some release.yml runs end with the Release step marked failed inside
+  semantic-release even though the release and its .mpp asset published
+  fine. The step that fails is the post-release bookkeeping: the
+  patches-bundle.json commit never landed from the automation (the file
+  stayed at the empty template placeholder on both branches, most likely
+  because the changelog plugin's bundle step expects the signing setup).
+  Repaired by hand on 2026-12-10: patches-bundle.json on main now carries
+  the v1.0.0 values (version, created_at, release notes, download_url) in
+  exactly the format the official Morphe patches repo uses, and the dev
+  branch file carries the v1.0.0-dev.3 values. If a future release again
+  leaves the file stale, update it the same way (or set up signing, which
+  likely makes the plugin's own step work).
 - The template's example extension (extensions/, app.template) is still in
   the tree and builds an inert example .mpe that no patch references. It is
   never merged into an app because no patch calls extendWith on it.
