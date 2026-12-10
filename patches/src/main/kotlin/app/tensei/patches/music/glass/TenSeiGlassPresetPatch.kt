@@ -12,7 +12,9 @@ import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.writeRegister
+import app.morphe.patches.music.layout.buttons.navigation.navigationBarPatch
 import app.tensei.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.tensei.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC_MORPHE
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -30,41 +32,76 @@ private const val CAPSULE_DRAWABLE_CLASS = "Lapp/morphe/extension/shared/ui/glas
 private const val DIM_CLASS = "Lapp/morphe/extension/shared/ui/Dim;"
 
 private const val MISSING_OFFICIAL_PATCH =
-    "TenSei patches require Morphe's official patches with the \"Navigation bar\" patch selected: " +
-        "the glass engine classes it creates were not found in this APK. " +
-        "Add the official Morphe patches source and enable the \"Navigation bar\" patch, then patch again."
+    "The glass engine classes created by the \"Navigation bar\" patch were not found in this APK. " +
+        "On a stock app this means the \"Navigation bar\" patch from this bundle did not run - " +
+        "enable it and patch again. On an already Morphe-patched app it means that build was " +
+        "patched without the navigation bar patches, so there is no glass engine to tune."
 
+private const val GLASS_PRESET_DESCRIPTION =
+    "Turns on Morphe's floating glass navigation bar and miniplayer with TenSei's " +
+        "tuned preset: bigger aligned bar, slim miniplayer, bold sliding selected-tab oval, " +
+        "lighter blur and no tab ripple. Applied on top of the \"Navigation bar\" patch."
+
+private fun applyGlassPreset() {
+    // Guard: if the glass engine classes are somehow absent, fail loudly
+    // instead of silently doing nothing.
+    for (type in listOf(
+        SETTINGS_CLASS,
+        NAVIGATION_BAR_CLASS,
+        MINIPLAYER_CLASS,
+        CAPSULE_HOST_CLASS,
+        CAPSULE_DRAWABLE_CLASS,
+    )) {
+        classDefByOrNull(type) ?: throw PatchException(MISSING_OFFICIAL_PATCH)
+    }
+
+    setSettingsDefaults()
+    setNavigationBarConstants()
+    setIndicatorAlpha()
+    fixSelectedTabView()
+    setResourceTweaks()
+}
+
+/**
+ * The preset for a stock YouTube Music APK. The Navigation bar patch ships
+ * in this same bundle, so this is a real same-bundle dependency: it runs
+ * first and creates the glass engine classes this preset tunes.
+ */
 @Suppress("unused")
 val tenSeiGlassPresetPatch = patch(
     name = "TenSei glass preset",
-    description = "Turns on Morphe's floating glass navigation bar and miniplayer with TenSei's " +
-        "tuned preset: bigger aligned bar, slim miniplayer, bold sliding selected-tab oval, " +
-        "lighter blur and no tab ripple. Requires Morphe's official \"Navigation bar\" patch.",
+    description = GLASS_PRESET_DESCRIPTION,
     default = true,
 ) {
+    dependsOn(navigationBarPatch)
+
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        // Precondition: the glass engine is created by Morphe's official patches.
-        // There is no cross-bundle dependency mechanism in the patcher, and patches
-        // run in name order, so this patch (T) runs after "Navigation bar" (N) when
-        // both are selected. If the classes are absent, fail loudly instead of
-        // silently doing nothing.
-        for (type in listOf(
-            SETTINGS_CLASS,
-            NAVIGATION_BAR_CLASS,
-            MINIPLAYER_CLASS,
-            CAPSULE_HOST_CLASS,
-            CAPSULE_DRAWABLE_CLASS,
-        )) {
-            classDefByOrNull(type) ?: throw PatchException(MISSING_OFFICIAL_PATCH)
-        }
+        applyGlassPreset()
+    }
+}
 
-        setSettingsDefaults()
-        setNavigationBarConstants()
-        setIndicatorAlpha()
-        fixSelectedTabView()
-        setResourceTweaks()
+/**
+ * The same preset for an already Morphe-patched YouTube Music APK (the
+ * patched app carries Morphe's package name). No dependency here on
+ * purpose: the glass engine already exists in that APK, and Morphe's own
+ * patches refuse to run on an already patched APK, so depending on the
+ * Navigation bar patch would make this variant fail before it starts.
+ * The guard in [applyGlassPreset] is the safety net instead. Only one of
+ * the two variants is ever offered for a given APK, because their
+ * compatibility declarations cover different package names.
+ */
+@Suppress("unused")
+val tenSeiGlassPresetMorphePatch = patch(
+    name = "TenSei glass preset",
+    description = GLASS_PRESET_DESCRIPTION,
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC_MORPHE)
+
+    execute {
+        applyGlassPreset()
     }
 }
 
