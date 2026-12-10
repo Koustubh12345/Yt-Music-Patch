@@ -1,0 +1,51 @@
+name: Build bundle (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build and upload bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      # Same fetch step as release.yml: the Morphe extension binaries (.mpe)
+      # and oversized resources are taken from the official Morphe patches
+      # v2.5.0 release/source, pinned by version and SHA-256.
+      - name: Fetch Morphe extension binaries and oversized resources
+        run: |
+          curl -sL -o /tmp/morphe-patches.mpp https://github.com/MorpheApp/morphe-patches/releases/download/v2.5.0/patches-2.5.0.mpp
+          echo "e9add83341dca919f32dc565a52aadbec3abd55cea47745bdc0f7e84a49a0412  /tmp/morphe-patches.mpp" | sha256sum -c -
+          mkdir -p patches/src/main/resources/extensions
+          unzip -o -j /tmp/morphe-patches.mpp "extensions/music.mpe" "extensions/shared-youtube.mpe" "extensions/shared.mpe" -d patches/src/main/resources/extensions
+          curl -sL -o /tmp/morphe-src.tar.gz https://codeload.github.com/MorpheApp/morphe-patches/tar.gz/refs/tags/v2.5.0
+          tar -xzf /tmp/morphe-src.tar.gz -C /tmp morphe-patches-2.5.0/patches/src/main/resources/addresources morphe-patches-2.5.0/patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js
+          cp -r /tmp/morphe-patches-2.5.0/patches/src/main/resources/addresources patches/src/main/resources/
+          cp /tmp/morphe-patches-2.5.0/patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js patches/src/main/resources/spoof/raw/
+          test -f patches/src/main/resources/addresources/values/music/strings.xml
+          test -f patches/src/main/resources/spoof/raw/meriyah-6.1.4.min.js
+
+      - name: Build bundle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew buildAndroid --no-daemon
+
+      - name: Upload bundle to the v1.0.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -l patches/build/libs/
+          src=$(ls patches/build/libs/patches-*.mpp | head -n 1)
+          cp "$src" patches-1.0.0.mpp
+          gh release upload v1.0.0 patches-1.0.0.mpp --clobber
