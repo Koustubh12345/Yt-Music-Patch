@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/Koustubh12345/Yt-Music-Patch/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-10)
+
+### ✨ New Features
+
+* Support all YouTube Music versions ([7a6b9a7](https://github.com/Koustubh12345/Yt-Music-Patch/commit/7a6b9a79a180ed59f6c7daebc1ae8467286e95a4))
+
 ## 1.0.0-dev.1 (2026-12-10)
 
 ### ✨ New Features
