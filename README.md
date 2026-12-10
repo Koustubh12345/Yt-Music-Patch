@@ -10,8 +10,7 @@ This bundle contains two things:
 - **Morphe's official YouTube Music patches** (taken from Morphe patches
   v2.5.0) - the full YouTube Music set, including the "Navigation bar" patch
   and the floating glass engine it creates.
-- **TenSei's own patch:**
-  - **TenSei glass preset** - turns on Morphe's floating glass navigation
+- **TenSei glass preset** - turns on Morphe's floating glass navigation
     bar and glass miniplayer with tuned values: a bigger, aligned
     navigation bar, a slim 54dp miniplayer row, a bold sliding selected-tab
     oval that shows from a fresh start, lighter blur and no tab ripple.
