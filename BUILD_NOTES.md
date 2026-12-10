@@ -205,3 +205,59 @@ Navigation bar selected + this bundle.
 - The template's example extension (extensions/, app.template) is still in
   the tree and builds an inert example .mpe that no patch references. It is
   never merged into an app because no patch calls extendWith on it.
+
+## v1.1.0 - Morphe's official YouTube Music patches merged in (2026-12-10)
+
+- Source: MorpheApp/morphe-patches **v2.5.0** (latest stable), commit
+  `26846266c8c5f747507cddb92fc3965bb02e4d0c`. Official bundle
+  `patches-2.5.0.mpp` SHA-256
+  `e9add83341dca919f32dc565a52aadbec3abd55cea47745bdc0f7e84a49a0412`.
+- Route: Morphe's patch sources vendored into this repo (music + shared +
+  all + util trees, stub subproject included), compiled against
+  `io.github.morpheapp:morphe-patches-library` 2.4.0 from Maven Central
+  (the official 2.3.3 pin is GitHub-Packages-only). Extension binaries
+  (music, shared-youtube, shared .mpe) are taken prebuilt from the
+  official v2.5.0 bundle by a CI step; the oversized addresources locale
+  tree and one spoof JS file are fetched from the v2.5.0 source tarball
+  in the same step (too large for the GitHub API, so not committed).
+- Excluded: the YouTube and Reddit patch sets. Six YouTube helper files
+  the music set imports are vendored slim (only the used declarations;
+  their YouTube patch registrations removed), so no YouTube patch is in
+  the bundle. Verified: the patcher lists 75 named patches, 69 declaring
+  the stock music package, zero YouTube/Reddit patches.
+- Dependency wiring: the glass preset (stock variant) has a real
+  same-bundle `dependsOn(navigationBarPatch)`.
+- Dual package support (added at TenSei's request): the TenSei patches
+  declare both `com.google.android.apps.youtube.music` and
+  `app.morphe.android.apps.youtube.music`, all versions on both. The
+  glass preset ships as two variants sharing one execute body: the stock
+  variant (with the Navigation bar dependency) and a Morphe-package
+  variant without it. Reason: the patcher runs dependencies
+  unconditionally, and Morphe's own chain refuses an already patched APK
+  ("Provided APK is already modified with Morphe patches",
+  MORPHE_BRANDING.TXT guard) - proven in the local harness, where the
+  dependent variant fails on the fixture and the dependency-free variant
+  passes. Per package: stock = full Morphe set + TenSei patches;
+  Morphe package = TenSei patches apply directly on the existing glass
+  engine, Morphe's own patches keep their stock-only declaration and
+  are not offered there.
+- Morphe's declared music versions: 9.15.51, 9.30.53, 9.35.54, plus
+  experimental 9.44.52, 9.46.55, 9.47.52. TenSei patches: all versions.
+- Release flow: feat commit on dev -> v1.0.0-dev.4 prerelease (the first
+  run's note push was rejected by GitHub and left an orphan tag; the tag
+  was deleted and the re-run published), then dev->main PR merged ->
+  stable **v1.1.0** with `patches-1.1.0.mpp` (13,944,385 bytes, SHA-256
+  `ad72d7b664e4a3f93126813de75530a210806d1b1def76e733f3b2d1e2a750de`).
+  A v1.1.0-dev.1 prerelease was also cut from dev after the merge. The
+  automation's patches-bundle.json success step failed again (rebase
+  conflict), so patches-bundle.json was hand-repaired in the v1.0.0
+  format on main and dev, same as before. Releases are still unsigned.
+- Verification: local kotlinc check of all 265 sources clean; shipped
+  v1.1.0 .mpp loaded in the local patcher harness lists Morphe's YT
+  Music patches incl. "Navigation bar" plus both TenSei patches (75
+  total); apply-test of the two TenSei patches against the Morphe-patched
+  9.30.53 fixture (his original upload) passes with the shipped dev.4
+  bundle. Caveat: an end-to-end run of the combined bundle needs a STOCK
+  YouTube Music APK - only a phone test can settle that.
+- Note: the template example extension was removed in this merge (the
+  line in the v1.0.0 notes above no longer applies).
