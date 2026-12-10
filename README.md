@@ -1,7 +1,7 @@
 # TenSei Morphe Patches
 
 YouTube Music patches by TenSei (Koustubh) - Morphe's official YouTube Music
-patches and TenSei's own patches in one bundle.
+patches and TenSei's glass preset patch in one bundle.
 
 ## About
 
@@ -10,14 +10,11 @@ This bundle contains two things:
 - **Morphe's official YouTube Music patches** (taken from Morphe patches
   v2.5.0) - the full YouTube Music set, including the "Navigation bar" patch
   and the floating glass engine it creates.
-- **TenSei's two patches:**
+- **TenSei's own patch:**
   - **TenSei glass preset** - turns on Morphe's floating glass navigation
     bar and glass miniplayer with tuned values: a bigger, aligned
     navigation bar, a slim 54dp miniplayer row, a bold sliding selected-tab
     oval that shows from a fresh start, lighter blur and no tab ripple.
-  - **TenSei search without keyboard** - opening search shows suggestions
-    without popping up the keyboard. Tap the search box when you want to
-    type.
 
 ### How to use
 
@@ -38,13 +35,13 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ### Which APK can I patch?
 
 - **Stock YouTube Music** (`com.google.android.apps.youtube.music`) - the
-  full bundle applies: all of Morphe's YouTube Music patches plus the two
-  TenSei patches. Morphe's set declares support for versions 9.15.51,
+  full bundle applies: all of Morphe's YouTube Music patches plus the
+  TenSei glass preset. Morphe's set declares support for versions 9.15.51,
   9.30.53 and 9.35.54, plus experimental support for 9.44.52, 9.46.55 and
-  9.47.52. The TenSei patches support all versions.
+  9.47.52. The TenSei glass preset supports all versions.
 - **Already Morphe-patched YouTube Music**
   (`app.morphe.android.apps.youtube.music`) - the glass engine is already
-  in that APK, so the two TenSei patches are offered for it too and apply
+  in that APK, so the TenSei glass preset is offered for it too and applies
   directly on top of the existing engine. Morphe's own patches target the
   stock app and are not offered for this package.
 
@@ -53,8 +50,8 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 The YouTube Music patches and the glass engine are by the **Morphe**
 project and its contributors, from
 [MorpheApp/morphe-patches](https://github.com/MorpheApp/morphe-patches)
-v2.5.0, licensed under GPL-3.0. TenSei's contribution is the two patches
-above and this combined bundle. This repo is not affiliated with Morphe.
+v2.5.0, licensed under GPL-3.0. TenSei's contribution is the glass preset
+patch above and this combined bundle. This repo is not affiliated with Morphe.
 
 ## 🩹 Patches list
 
