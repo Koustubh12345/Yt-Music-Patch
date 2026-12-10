@@ -29,8 +29,8 @@ private const val KEYBOARD_UTIL_CLASS = "Lakny;"
 private const val CLONE_NAME = "activateWithoutKeyboard"
 
 private const val UNSUPPORTED_VERSION =
-    "Could not find the expected search activation code. " +
-        "This patch only supports YouTube Music 9.30.53."
+    "Could not find the expected search activation code in this YouTube Music version. " +
+        "The patch was not applied and nothing was changed."
 
 /**
  * The search toolbar's "activate search" method: the one that ends by showing the
