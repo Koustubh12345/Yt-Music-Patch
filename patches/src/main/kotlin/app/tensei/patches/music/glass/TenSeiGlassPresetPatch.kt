@@ -204,9 +204,12 @@ private fun setNavigationBarConstants() {
     val clinit = navigationBar.methods.firstOrNull { it.name == "<clinit>" }
         ?: throw PatchException("Could not find <clinit> in MusicGlassNavigationBar.")
 
-    setIntConstant(clinit, "FLOATING_ROOM", "sget v%s, ${DIM_CLASS}->dp20:I")
-    setIntConstant(clinit, "MAX_SYSTEM_ROOM_OVERLAP", "const/4 v%s, 0x0")
-    setIntConstant(clinit, "TOP_ROOM", "sget v%s, ${DIM_CLASS}->dp12:I")
+    setIntConstant(clinit, "FLOATING_ROOM") { register -> "sget v$register, ${DIM_CLASS}->dp20:I" }
+    setIntConstant(clinit, "MAX_SYSTEM_ROOM_OVERLAP") { register ->
+        // const/4 only reaches v15, so wider registers need const/16.
+        if (register < 16) "const/4 v$register, 0x0" else "const/16 v$register, 0x0"
+    }
+    setIntConstant(clinit, "TOP_ROOM") { register -> "sget v$register, ${DIM_CLASS}->dp12:I" }
 
     // After the miniplayer is located for a newly created tab, refresh the pivot bar
     // and the glass drawable so the selected-tab oval is drawn from a fresh start.
@@ -238,7 +241,7 @@ private fun setNavigationBarConstants() {
     )
 }
 
-private fun setIntConstant(clinit: MutableMethod, fieldName: String, loadTemplate: String) {
+private fun setIntConstant(clinit: MutableMethod, fieldName: String, load: (Int) -> String) {
     val instructions = clinit.instructions
     val sputIndex = instructions.indexOfFirst { instruction ->
         instruction.opcode == Opcode.SPUT &&
@@ -262,7 +265,7 @@ private fun setIntConstant(clinit: MutableMethod, fieldName: String, loadTemplat
                 "Unexpected instruction loading $fieldName in MusicGlassNavigationBar; refusing to guess.",
             )
         }
-        clinit.replaceInstruction(index, loadTemplate.format("v$register"))
+        clinit.replaceInstruction(index, load(register))
         return
     }
     throw PatchException("Could not find the instruction loading $fieldName in MusicGlassNavigationBar.")
