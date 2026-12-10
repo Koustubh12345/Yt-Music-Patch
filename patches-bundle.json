@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-10T09:29:37",
-  "description": "## [1.1.0](https://github.com/Koustubh12345/Yt-Music-Patch/compare/v1.0.0...v1.1.0) (2026-12-10)\n\n### ✨ New Features\n\n* bundle Morphe's official YouTube Music patches in this bundle ([189a01e](https://github.com/Koustubh12345/Yt-Music-Patch/commit/189a01e21a20086527098d65badde545a0ff6455))\n",
-  "download_url": "https://github.com/Koustubh12345/Yt-Music-Patch/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "description": "TenSei Morphe Patches for YouTube Music\n- Morphe's official YouTube Music patches (v2.5.0) and the TenSei glass preset in one bundle\n- Floating liquid glass bottom bar and mini player\n- Works with stock YouTube Music and already Morphe-patched YouTube Music",
+  "download_url": "https://github.com/Koustubh12345/Yt-Music-Patch/releases/download/v1.0.0/patches-1.0.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0"
+  "version": "1.0.0"
 }
