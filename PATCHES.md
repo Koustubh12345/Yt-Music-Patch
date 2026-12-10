@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **76 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0-dev.2** (`dev`) · **74 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -75,7 +75,6 @@
 | **Spoof app version** | Adds an option to trick the app into thinking you are running an older version. |
 | **Spoof video streams** | Adds options to spoof the client video streams to fix playback. |
 | **TenSei glass preset** | Turns on Morphe's floating glass navigation bar and miniplayer with TenSei's tuned preset: bigger aligned bar, slim miniplayer, bold sliding selected-tab oval, lighter blur and no tab ripple. Applied on top of the "Navigation bar" patch. |
-| **TenSei search without keyboard** | Opening search shows suggestions without popping up the keyboard. Tap the search box when you want to type. |
 | **Theme** | Adds options for theming, and settings to change the app foreground and background colors.<br><sub>Options: Dark theme color</sub> |
 | **Third-party lyrics** | Adds synced lyrics from 20+ providers with word-sync karaoke, translation, romanization, ruby, fullscreen, sharing and offline dictionaries. |
 | **Video effects** | Adds an option to change the colors of videos or add visual effects, such as black and white. |
@@ -87,7 +86,6 @@
 | Patch | Details |
 |---|---|
 | **TenSei glass preset** | Turns on Morphe's floating glass navigation bar and miniplayer with TenSei's tuned preset: bigger aligned bar, slim miniplayer, bold sliding selected-tab oval, lighter blur and no tab ripple. Applied on top of the "Navigation bar" patch. |
-| **TenSei search without keyboard** | Opening search shows suggestions without popping up the keyboard. Tap the search box when you want to type. |
 
 ---
 

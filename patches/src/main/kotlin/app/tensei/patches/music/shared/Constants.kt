@@ -10,9 +10,7 @@ object Constants {
      *
      * No version is pinned. The glass preset tunes Morphe's own extension
      * classes, which the official patches create, so it does not depend on
-     * the app version. The search patch anchors to stable features of the
-     * search flow and fails cleanly, changing nothing, when a version
-     * changes them. Developed and verified against YouTube Music 9.30.53.
+     * the app version. Developed and verified against YouTube Music 9.30.53.
      *
      * Since v1.1.0 this bundle also ships Morphe's official YouTube Music
      * patches, so the glass preset's dependency on the "Navigation bar"
@@ -23,8 +21,8 @@ object Constants {
      * set in this bundle applies, with the glass preset on top of the
      * "Navigation bar" patch through a real same-bundle dependency. On an
      * already Morphe-patched app the glass engine already exists, so the
-     * search patch and the dependency-free Morphe-build variant of the
-     * glass preset apply directly on top of it (Morphe's own patches
+     * dependency-free Morphe-build variant of the glass preset applies
+     * directly on top of it (Morphe's own patches
      * refuse to run on an already patched APK, so the preset cannot
      * depend on them there). Morphe's own patches keep their stock-only
      * declaration and are not offered again on the Morphe package.
